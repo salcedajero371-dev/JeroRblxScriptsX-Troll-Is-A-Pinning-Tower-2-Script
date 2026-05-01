@@ -1,0 +1,132 @@
+-- Target Place ID for Troll Is A Pinning Tower 2
+local TargetPlaceID = 83312952548612 
+local player = game.Players.LocalPlayer
+
+-- Security Check: Kicks if the Place ID doesn't match
+if game.PlaceId ~= TargetPlaceID then
+    player:Kick("Unauthorized Game: This script is restricted to Troll Is A Pinning Tower 2.")
+    return
+end
+
+-- GUI Initialization
+local ScreenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+ScreenGui.Name = "TrollPinningGui"
+ScreenGui.ResetOnSpawn = false
+
+-- Main GUI Window
+local MainFrame = Instance.new("Frame", ScreenGui)
+MainFrame.Name = "MainFrame"
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.5, -75, 0.5, -85)
+MainFrame.Size = UDim2.new(0, 150, 0, 170)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+local MainCorner = Instance.new("UICorner", MainFrame)
+MainCorner.CornerRadius = UDim.new(0, 8)
+
+-- Header Title
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.BackgroundTransparency = 1
+Title.TextColor3 = Color3.new(1, 1, 1)
+Title.Text = "Troll Pinning 2"
+Title.Font = Enum.Font.Arcade
+Title.TextSize = 10
+
+-- Bottom Credit
+local Credit = Instance.new("TextLabel", MainFrame)
+Credit.Size = UDim2.new(1, 0, 0, 18)
+Credit.Position = UDim2.new(0, 0, 1, -18)
+Credit.BackgroundTransparency = 1
+Credit.TextColor3 = Color3.fromRGB(100, 100, 100)
+Credit.Text = "by JeroRblxScriptsX"
+Credit.Font = Enum.Font.Arcade
+Credit.TextSize = 8
+
+-- Scroll Area
+local Scroll = Instance.new("ScrollingFrame", MainFrame)
+Scroll.Size = UDim2.new(1, 0, 1, -50) 
+Scroll.Position = UDim2.new(0, 0, 0, 30)
+Scroll.BackgroundTransparency = 1
+Scroll.BorderSizePixel = 0
+Scroll.CanvasSize = UDim2.new(0, 0, 0, 125)
+Scroll.ScrollBarThickness = 2
+Scroll.ScrollBarImageColor3 = Color3.fromRGB(255, 255, 255)
+
+local UIList = Instance.new("UIListLayout", Scroll)
+UIList.Padding = UDim.new(0, 5)
+UIList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+
+-- Data Tables for Random TP (Trolling)
+local c2 = {
+    Vector3.new(-76.03, 245.34, -14.85), 
+    Vector3.new(-76.1, 245.48, -25.76), 
+    Vector3.new(-75.69, 245.23, -43.15), 
+    Vector3.new(-76.24, 245.38, -34.65), 
+    Vector3.new(-77.68, 245.62, -54.26)
+}
+local c3 = {
+    Vector3.new(-35.96, 144.49, -81.56), 
+    Vector3.new(-22.37, 144.87, -80.51), 
+    Vector3.new(-79.34, 148.41, -81.07), 
+    Vector3.new(-45.92, 144.49, -82.54)
+}
+
+local t2, t3 = false, false
+
+-- Teleport Logic
+local function tp(pos)
+    local char = player.Character
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    if root then 
+        root.CFrame = CFrame.new(pos) 
+    end
+end
+
+-- UI Button Generator
+local function makeBtn(txt)
+    local btn = Instance.new("TextButton", Scroll)
+    btn.Size = UDim2.new(0, 130, 0, 30) 
+    btn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    btn.Text = txt
+    btn.Font = Enum.Font.Arcade
+    btn.TextSize = 10
+    btn.RichText = true
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+    return btn
+end
+
+-- Create Buttons
+local b1 = makeBtn("Tp To The End")
+local b2 = makeBtn("Troll 2: <font color='#FF0000'>Off</font>")
+local b3 = makeBtn("Troll 1: <font color='#FF0000'>Off</font>")
+
+-- Event Logic
+b1.MouseButton1Click:Connect(function() 
+    tp(Vector3.new(272.73, 347.15, -32.98)) 
+end)
+
+b2.MouseButton1Click:Connect(function()
+    t2 = not t2
+    b2.Text = t2 and "Troll 2: <font color='#00FF00'>On</font>" or "Troll 2: <font color='#FF0000'>Off</font>"
+    task.spawn(function() 
+        while t2 do 
+            tp(c2[math.random(1, #c2)]) 
+            task.wait() 
+        end 
+    end)
+end)
+
+b3.MouseButton1Click:Connect(function()
+    t3 = not t3
+    b3.Text = t3 and "Troll 1: <font color='#00FF00'>On</font>" or "Troll 1: <font color='#FF0000'>Off</font>"
+    task.spawn(function() 
+        while t3 do 
+            tp(c3[math.random(1, #c3)]) 
+            task.wait() 
+        end 
+    end)
+end)
